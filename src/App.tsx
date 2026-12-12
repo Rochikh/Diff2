@@ -169,7 +169,7 @@ function isValidVariant(v: any): v is ActivityVariant {
 function CalcWarnings({ warnings }: { warnings?: string[] }) {
   if (!warnings?.length) return null;
   return (
-    <div role="alert" className="p-3 rounded-lg bg-rouge-soft text-rouge text-sm leading-relaxed">
+    <div role="alert" className="p-3 rounded bg-rouge-soft text-rouge text-sm leading-relaxed">
       {warnings.map((w, i) => (
         <p key={i}>Vérifiez le calcul : {w}</p>
       ))}
@@ -550,11 +550,11 @@ export default function App() {
   const progressPct = Math.min(5 + (elapsed / 40) * 90, 95);
 
   const inputClasses = (invalid?: boolean) =>
-    `w-full px-4 py-3 rounded-lg border bg-white text-[15px] placeholder:text-inkfaint transition-colors outline-none focus-visible:ring-2 focus-visible:ring-bleu/60 focus:border-bleu ${
+    `w-full px-4 py-3 rounded border bg-white text-[15px] placeholder:text-inkfaint transition-colors outline-none focus-visible:ring-2 focus-visible:ring-bleu/60 focus:border-bleu ${
       invalid ? 'border-rouge ring-1 ring-rouge/30' : 'border-line hover:border-inkfaint'
     }`;
 
-  const labelClasses = 'block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-inksoft mb-2';
+  const labelClasses = 'block font-mono text-xs font-medium text-inksoft mb-2';
 
   return (
     <div className="min-h-screen bg-paper text-ink font-sans selection:bg-bleu-soft">
@@ -567,14 +567,14 @@ export default function App() {
               <p className="font-display text-[17px] font-bold leading-tight truncate">
                 Assistant de différenciation pédagogique
               </p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-inksoft">
+              <p className="font-mono text-xs text-inksoft">
                 Parcours d'apprentissage inclusifs
               </p>
             </div>
           </div>
           <button
             onClick={loadExample}
-            className="hidden sm:inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-bleu hover:text-bleu-dark transition-colors px-3 py-2 rounded-lg border border-line hover:border-bleu/40 bg-white"
+            className="hidden sm:inline-flex items-center gap-2 font-mono text-xs font-medium text-bleu hover:text-bleu-dark transition-colors px-3 py-2 rounded border border-line hover:border-bleu/40 bg-white"
           >
             <Lightbulb className="w-3.5 h-3.5" />
             Exemple
@@ -586,7 +586,7 @@ export default function App() {
         {/* Hero */}
         <section className="mb-14 grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-8">
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-bleu mb-4">
+            <p className="font-mono text-xs font-medium text-bleu mb-4">
               Pour formateurs et enseignants
             </p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight leading-[1.05] mb-5">
@@ -606,9 +606,9 @@ export default function App() {
         </section>
 
         {/* Form Card */}
-        <div className="bg-white rounded-xl border border-line mb-12">
+        <div className="bg-white rounded border border-line mb-12">
           <div className="px-6 sm:px-8 py-4 border-b border-line flex items-center justify-between">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">
+            <p className="font-mono text-xs font-semibold text-ink">
               Fiche de préparation
             </p>
             <PenMark className="w-6 opacity-60" />
@@ -706,7 +706,7 @@ export default function App() {
                           role="radio"
                           aria-checked={selected}
                           onClick={() => setFormData(prev => ({ ...prev, diffType: type.id }))}
-                          className={`w-full text-left px-4 py-3 rounded-lg border transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-bleu/60 ${
+                          className={`w-full text-left px-4 py-3 rounded border transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-bleu/60 ${
                             selected
                             ? 'bg-bleu-soft border-bleu/50'
                             : 'bg-white border-line hover:border-inkfaint'
@@ -761,7 +761,7 @@ export default function App() {
               </p>
 
               {!docName ? (
-                <label className={`flex flex-col items-center justify-center gap-2 w-full px-4 py-7 rounded-lg border border-dashed transition-colors cursor-pointer ${
+                <label className={`flex flex-col items-center justify-center gap-2 w-full px-4 py-7 rounded border border-dashed transition-colors cursor-pointer ${
                   extracting
                     ? 'border-bleu/40 bg-bleu-soft/40 cursor-wait'
                     : 'border-line bg-paper hover:border-bleu/50 hover:bg-bleu-soft/30'
@@ -775,7 +775,7 @@ export default function App() {
                     <>
                       <FileUp className="w-5 h-5 text-inkfaint" />
                       <span className="text-sm font-medium text-ink">Cliquez pour choisir un fichier</span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-inkfaint">PDF · TXT · Markdown — reste dans votre navigateur</span>
+                      <span className="font-mono text-xs text-inkfaint">PDF · TXT · Markdown, reste dans votre navigateur</span>
                     </>
                   )}
                   <input
@@ -787,12 +787,12 @@ export default function App() {
                   />
                 </label>
               ) : (
-                <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-lg border border-vert/40 bg-vert-soft">
+                <div className="flex items-center justify-between gap-3 px-4 py-3 rounded border border-vert/40 bg-vert-soft">
                   <div className="flex items-center gap-3 min-w-0">
                     <FileText className="w-4 h-4 text-vert shrink-0" />
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-ink truncate">{docName}</p>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-inksoft">
+                      <p className="font-mono text-xs text-inksoft">
                         {docPages > 0 && `${docPages} page${docPages > 1 ? 's' : ''} · `}
                         {docText.length.toLocaleString('fr-FR')} caractères
                         {docTruncated && ' (tronqué)'}
@@ -802,7 +802,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={clearDocument}
-                    className="shrink-0 p-1.5 rounded-lg text-inksoft hover:text-rouge hover:bg-rouge-soft transition-colors"
+                    className="shrink-0 p-1.5 rounded text-inksoft hover:text-rouge hover:bg-rouge-soft transition-colors"
                     title="Retirer le document"
                     aria-label="Retirer le document"
                   >
@@ -824,7 +824,7 @@ export default function App() {
               <button
                 onClick={generateActivities}
                 disabled={loading}
-                className="flex-1 bg-bleu hover:bg-bleu-dark disabled:bg-bleu/50 text-white font-semibold py-3.5 px-6 rounded-lg transition-colors flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-bleu/60 focus-visible:ring-offset-2"
+                className="flex-1 bg-bleu hover:bg-bleu-dark disabled:bg-bleu/50 text-white font-semibold py-3.5 px-6 rounded transition-colors flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-bleu/60 focus-visible:ring-offset-2"
               >
                 {loading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -836,14 +836,14 @@ export default function App() {
               <button
                 onClick={resetForm}
                 disabled={loading}
-                className="px-6 py-3.5 rounded-lg border border-line text-inksoft font-semibold hover:border-inkfaint hover:text-ink transition-colors disabled:opacity-50"
+                className="px-6 py-3.5 rounded border border-line text-inksoft font-semibold hover:border-inkfaint hover:text-ink transition-colors disabled:opacity-50"
               >
                 Réinitialiser
               </button>
               <button
                 onClick={loadExample}
                 disabled={loading}
-                className="sm:hidden px-6 py-3.5 rounded-lg border border-bleu/30 text-bleu font-semibold bg-bleu-soft disabled:opacity-50"
+                className="sm:hidden px-6 py-3.5 rounded border border-bleu/30 text-bleu font-semibold bg-bleu-soft disabled:opacity-50"
               >
                 Charger un exemple
               </button>
@@ -853,7 +853,7 @@ export default function App() {
               <div
                 ref={errorRef}
                 role="alert"
-                className="mt-4 p-4 bg-rouge-soft border border-rouge/30 rounded-lg text-rouge text-sm"
+                className="mt-4 p-4 bg-rouge-soft border border-rouge/30 rounded text-rouge text-sm"
               >
                 <div className="flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
@@ -862,7 +862,7 @@ export default function App() {
                 {!loading && formData.theme.trim() && formData.objective.trim() && (
                   <button
                     onClick={generateActivities}
-                    className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rouge text-white text-xs font-semibold hover:opacity-90 transition-opacity"
+                    className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded bg-rouge text-white text-xs font-semibold hover:opacity-90 transition-opacity"
                   >
                     <RefreshCcw className="w-3.5 h-3.5" />
                     Réessayer
@@ -881,12 +881,12 @@ export default function App() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="mb-12 bg-white rounded-xl border border-line p-8 text-center"
+              className="mb-12 bg-white rounded border border-line p-8 text-center"
               aria-live="polite"
             >
               <Bifurcation mode="pulse" className="w-44 mx-auto mb-5 text-ink" />
               <p className="font-display text-lg font-semibold">{loadingMessage}</p>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-inksoft mt-2">
+              <p className="font-mono text-xs text-inksoft mt-2">
                 20 à 40 secondes en général · {elapsed} s écoulée{elapsed > 1 ? 's' : ''}
               </p>
               <div className="mt-5 max-w-md mx-auto h-1 bg-line rounded-full overflow-hidden">
@@ -910,7 +910,7 @@ export default function App() {
               id="results-print-area"
             >
               <div className="text-center mb-2">
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-bleu mb-3">
+                <p className="font-mono text-xs font-medium text-bleu mb-3">
                   Résultat
                 </p>
                 <h2 className="font-display text-3xl font-bold tracking-tight">Vos variantes pédagogiques</h2>
@@ -918,28 +918,28 @@ export default function App() {
                 <div className="no-print mt-6 flex flex-wrap items-center justify-center gap-3">
                   <button
                     onClick={handlePrint}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink text-white text-sm font-semibold hover:opacity-85 transition-opacity"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-ink text-white text-sm font-semibold hover:opacity-85 transition-opacity"
                   >
                     <Printer className="w-4 h-4" />
                     Imprimer / Enregistrer en PDF
                   </button>
                   <button
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-line bg-white text-ink text-sm font-semibold hover:border-inkfaint transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-line bg-white text-ink text-sm font-semibold hover:border-inkfaint transition-colors"
                   >
                     {copied ? <Check className="w-4 h-4 text-vert" /> : <Copy className="w-4 h-4" />}
                     {copied ? 'Copié' : 'Copier (Markdown)'}
                   </button>
                 </div>
-                <p className="no-print font-mono text-[10px] uppercase tracking-wider text-inkfaint mt-3">
+                <p className="no-print font-mono text-xs text-inkfaint mt-3">
                   Dans la boîte d'impression, choisir « Enregistrer au format PDF »
                 </p>
               </div>
 
               {/* Récapitulatif des paramètres (affiché et imprimé avec les fiches) */}
               {genParams && (
-                <div className="bg-white rounded-xl border border-line p-6">
-                  <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-inksoft mb-4">
+                <div className="bg-white rounded border border-line p-6">
+                  <h3 className="font-mono text-xs font-semibold text-inksoft mb-4">
                     Paramètres de l'activité
                   </h3>
                   <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2.5 text-sm">
@@ -953,11 +953,11 @@ export default function App() {
                     </div>
                     <div>
                       <dt className="font-semibold text-inksoft inline">Public : </dt>
-                      <dd className="text-ink inline">{genParams.target || '—'}</dd>
+                      <dd className="text-ink inline">{genParams.target || 'non précisé'}</dd>
                     </div>
                     <div>
                       <dt className="font-semibold text-inksoft inline">Durée : </dt>
-                      <dd className="text-ink inline">{genParams.duration || '—'}</dd>
+                      <dd className="text-ink inline">{genParams.duration || 'non précisée'}</dd>
                     </div>
                     <div>
                       <dt className="font-semibold text-inksoft inline">Différenciation : </dt>
@@ -978,7 +978,7 @@ export default function App() {
               )}
 
               {/* Sélecteur de variante sur mobile (les 3 cartes restent côte à côte sur grand écran) */}
-              <div className="lg:hidden no-print flex rounded-lg border border-line bg-white p-1 gap-1" role="tablist" aria-label="Choix de la variante affichée">
+              <div className="lg:hidden no-print flex rounded border border-line bg-white p-1 gap-1" role="tablist" aria-label="Choix de la variante affichée">
                 {(Object.keys(VARIANT_META) as VariantKey[]).map(key => {
                   const active = activeVariant === key;
                   const activeClasses: Record<PenColor, string> = {
@@ -992,7 +992,7 @@ export default function App() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveVariant(key)}
-                      className={`flex-1 px-2 py-2.5 rounded-md font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
+                      className={`flex-1 px-2 py-2.5 rounded font-mono text-xs font-semibold transition-colors ${
                         active ? activeClasses[VARIANT_META[key].color] : 'text-inksoft hover:bg-paper'
                       }`}
                     >
@@ -1022,8 +1022,8 @@ export default function App() {
               </div>
 
               {result.organization && (
-                <div className="mt-6 p-5 bg-paper rounded-xl border border-line">
-                  <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-inksoft mb-2">Organisation</h4>
+                <div className="mt-6 p-5 bg-paper rounded border border-line">
+                  <h4 className="font-mono text-xs font-semibold text-inksoft mb-2">Organisation</h4>
                   <p className="text-sm text-inksoft leading-relaxed whitespace-pre-line">{result.organization}</p>
                   <div className="mt-3"><CalcWarnings warnings={result.organizationCalcWarnings} /></div>
                 </div>
@@ -1053,7 +1053,7 @@ export default function App() {
             href="https://rochane.fr"
             target="_blank"
             rel="noopener"
-            className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-bleu/40 bg-white text-bleu text-sm font-semibold hover:bg-bleu hover:text-white transition-colors"
+            className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded border border-bleu/40 bg-white text-bleu text-sm font-semibold hover:bg-bleu hover:text-white transition-colors"
           >
             Découvrir toutes mes activités sur rochane.fr
             <ArrowUpRight className="w-4 h-4" />
@@ -1061,7 +1061,7 @@ export default function App() {
           <p className="text-sm text-inksoft mt-6">
             Prototype de démonstration, à relire et ajuster par le formateur avant usage.
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-wider text-inkfaint mt-2">
+          <p className="font-mono text-xs text-inkfaint mt-2">
             © 2026 Assistant de différenciation pédagogique · Sans collecte de données personnelles
           </p>
         </div>
@@ -1098,12 +1098,12 @@ function VariantCard({ data, label, color, description, regenerating, disabled, 
   return (
     <motion.div
       whileHover={{ y: -3 }}
-      className={`bg-white rounded-xl border border-line overflow-hidden flex flex-col h-full transition-opacity ${regenerating ? 'opacity-60' : ''}`}
+      className={`bg-white rounded border border-line overflow-hidden flex flex-col h-full transition-opacity ${regenerating ? 'opacity-60' : ''}`}
     >
       <div className={`h-1 ${barClasses[color]}`} />
       <div className="p-5 border-b border-line">
         <div className="flex items-start justify-between gap-2">
-          <div className={`inline-block px-2.5 py-1 rounded font-mono text-[10px] font-semibold uppercase tracking-[0.12em] mb-2.5 ${badgeClasses[color]}`}>
+          <div className={`inline-block px-2.5 py-1 rounded font-mono text-xs font-semibold mb-2.5 ${badgeClasses[color]}`}>
             {label}
           </div>
           <button
@@ -1111,7 +1111,7 @@ function VariantCard({ data, label, color, description, regenerating, disabled, 
             disabled={disabled}
             title="Régénérer uniquement cette variante"
             aria-label={`Régénérer la ${label.toLowerCase()}`}
-            className="no-print shrink-0 p-1.5 rounded-lg text-inkfaint hover:text-bleu hover:bg-bleu-soft transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="no-print shrink-0 p-1.5 rounded text-inkfaint hover:text-bleu hover:bg-bleu-soft transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {regenerating ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -1128,21 +1128,21 @@ function VariantCard({ data, label, color, description, regenerating, disabled, 
         <CalcWarnings warnings={data.calcWarnings} />
 
         <div>
-          <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-inkfaint mb-2">Consigne apprenants</h4>
+          <h4 className="font-mono text-xs font-semibold text-inkfaint mb-2">Consigne apprenants</h4>
           <p className="text-sm text-ink leading-relaxed whitespace-pre-line">{data.instruction}</p>
         </div>
 
         <div>
-          <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-inkfaint mb-3">Déroulement</h4>
+          <h4 className="font-mono text-xs font-semibold text-inkfaint mb-3">Déroulement</h4>
           <ul className="space-y-3">
             {data.steps.map((step, i) => (
               <li key={i} className="flex gap-3 text-sm text-inksoft leading-relaxed">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-paper border border-line flex items-center justify-center font-mono text-[10px] font-semibold text-inksoft">
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-paper border border-line flex items-center justify-center font-mono text-xs font-semibold text-inksoft">
                   {i + 1}
                 </span>
                 <span>
                   {step.minutes != null && (
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-inkfaint mr-1.5">{step.minutes} min</span>
+                    <span className="font-mono text-xs font-semibold text-inkfaint mr-1.5">{step.minutes} min</span>
                   )}
                   {step.text}
                 </span>
@@ -1152,19 +1152,19 @@ function VariantCard({ data, label, color, description, regenerating, disabled, 
         </div>
 
         {data.handout && (
-          <div className="p-4 rounded-lg border border-dashed border-line">
-            <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-inkfaint mb-2">Support à distribuer</h4>
+          <div className="p-4 rounded border border-dashed border-line">
+            <h4 className="font-mono text-xs font-semibold text-inkfaint mb-2">Support à distribuer</h4>
             <p className="text-sm text-ink leading-relaxed whitespace-pre-line">{data.handout}</p>
           </div>
         )}
 
-        <div className="p-4 bg-paper rounded-lg border border-line">
-          <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-inksoft mb-2">Notes pour le formateur</h4>
+        <div className="p-4 bg-paper rounded border border-line">
+          <h4 className="font-mono text-xs font-semibold text-inksoft mb-2">Notes pour le formateur</h4>
           <p className="text-sm text-inksoft leading-relaxed">{data.supportLevel}</p>
         </div>
 
         <div>
-          <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-inkfaint mb-3">Critères de réussite</h4>
+          <h4 className="font-mono text-xs font-semibold text-inkfaint mb-3">Critères de réussite</h4>
           <ul className="space-y-2">
             {data.successCriteria.map((criterion, i) => (
               <li key={i} className="flex items-start gap-2.5 text-sm text-inksoft leading-relaxed">
@@ -1176,7 +1176,7 @@ function VariantCard({ data, label, color, description, regenerating, disabled, 
         </div>
 
         <div className="pt-4 border-t border-line">
-          <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-inkfaint mb-2">Pour aller plus loin</h4>
+          <h4 className="font-mono text-xs font-semibold text-inkfaint mb-2">Pour aller plus loin</h4>
           <p className="text-sm text-inksoft leading-relaxed">{data.extension}</p>
         </div>
       </div>
