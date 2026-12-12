@@ -7,18 +7,18 @@
   --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Palette « stylo 4 couleurs » : encre sur papier, un chemin par version. */
-  --color-paper: #fafaf7;
-  --color-ink: #16181f;
-  --color-inksoft: #5a5e6b;
-  --color-inkfaint: #9a9daa;
-  --color-line: #e4e4dc;
+  --color-paper: #fdfdfb;
+  --color-ink: #14151b;
+  --color-inksoft: #5d6270;
+  --color-inkfaint: #7d869b;
+  --color-line: #c6cddc;
   --color-bleu: #1d3db0;
-  --color-bleu-dark: #172f8c;
-  --color-bleu-soft: #eceffa;
+  --color-bleu-dark: #152e8a;
+  --color-bleu-soft: #e9edfa;
   --color-vert: #1e7a4f;
   --color-vert-soft: #e9f4ee;
-  --color-rouge: #c53a2e;
-  --color-rouge-soft: #fbedeb;
+  --color-rouge: #cf2e2e;
+  --color-rouge-soft: #fbeceb;
 }
 
 @layer base {
